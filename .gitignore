@@ -1,0 +1,12 @@
+﻿node_modules/
+backend/venv/
+venv/
+backend/uploads/
+backend/vectorstore/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.DS_Store
+Thumbs.db
+*.log

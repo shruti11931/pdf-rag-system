@@ -1,0 +1,52 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment — never commit this (it's huge and machine-specific)
+venv/
+env/
+.venv/
+
+
+.env
+.env.local
+.env.production
+
+# ─── Uploaded PDFs — user data, not source code ───────────────────────────────
+backend/uploads/
+uploads/
+
+# ─── FAISS vector index — regenerated from PDFs, no need to commit ────────────
+backend/vectorstore/
+vectorstore/
+
+.cache/
+*.bin
+*.safetensors
+
+# ─── Node.js ──────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── Vite build output ────────────────────────────────────────────────────────
+frontend/dist/
+frontend/.vite/
+
+# ─── OS files ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+.vscode/settings.json
+.vscode/launch.json
+
+*.log
+logs/

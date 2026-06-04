@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --bg-primary: #0e0f11;
+  --bg-secondary: #141518;
+  --bg-card: #1a1c20;
+  --bg-hover: #1f2126;
+  --border: #2a2d35;
+  --border-light: #333740;
+  --text-primary: #e8e6e0;
+  --text-secondary: #8b8a85;
+  --text-muted: #4a4a50;
+  --accent: #d4a853;
+  --accent-dim: #a07830;
+  --accent-glow: rgba(212, 168, 83, 0.15);
+  --blue: #4a90d9;
+  --blue-dim: rgba(74, 144, 217, 0.15);
+  --green: #4caf7d;
+  --red: #e05252;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Animated background orbs */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 12s ease-in-out infinite;
+}
+
+.bg-orb-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent);
+  top: -150px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.bg-orb-2 {
+  width: 400px;
+  height: 400px;
+  background: var(--blue);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -6s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+/* Glass card effect */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+/* Prose styles for markdown */
+.prose-dark p { margin: 0.4em 0; line-height: 1.7; font-size: 0.875rem; color: var(--text-primary); }
+.prose-dark ul { margin: 0.5em 0; padding-left: 1.5em; }
+.prose-dark li { margin: 0.2em 0; font-size: 0.875rem; color: var(--text-primary); }
+.prose-dark strong { color: var(--accent); font-weight: 500; }
+.prose-dark code {
+  background: rgba(212, 168, 83, 0.1);
+  color: var(--accent);
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8em;
+}
+.prose-dark h1, .prose-dark h2, .prose-dark h3 {
+  color: var(--text-primary);
+  font-family: 'Playfair Display', serif;
+  margin: 0.8em 0 0.4em;
+}
+
+/* Custom animations */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 168, 83, 0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(212, 168, 83, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 168, 83, 0); }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.35s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.accent-pulse {
+  animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+/* Typing dots */
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* Upload zone */
+.upload-zone {
+  border: 1.5px dashed var(--border-light);
+  transition: all 0.25s ease;
+}
+.upload-zone:hover, .upload-zone.drag-active {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* Message entrance animation stagger */
+.message-enter {
+  animation: fadeSlideUp 0.3s ease-out forwards;
+}
+
+/* Status dot */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.status-dot.active {
+  background: var(--green);
+  box-shadow: 0 0 6px rgba(76, 175, 125, 0.6);
+}
+.status-dot.inactive {
+  background: var(--text-muted);
+}
+
+/* Scrollable chat */
+.chat-scroll {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}

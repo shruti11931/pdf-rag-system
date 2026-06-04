@@ -1,0 +1,45 @@
+# requirements.txt
+
+# FastAPI: The web framework for building REST APIs.
+# We use it to create endpoints the React frontend calls.
+fastapi==0.109.1
+
+# Uvicorn: The ASGI server that runs our FastAPI app.
+# FastAPI cannot run on its own; it needs a server.
+uvicorn[standard]==0.27.0
+
+# Python-multipart: Required by FastAPI to handle file uploads.
+# Without this, uploading PDFs will fail with a 422 error.
+python-multipart==0.0.9
+
+# LangChain: The core RAG orchestration framework.
+# It connects PDF loading → chunking → embeddings → retrieval → LLM.
+langchain==0.1.9
+langchain-community==0.0.24
+
+# PyPDF: Reads PDF files and extracts raw text from each page.
+# Without this, we cannot read the contents of uploaded PDFs.
+pypdf==4.0.2
+
+# FAISS-CPU: Facebook AI Similarity Search.
+# Stores and searches embedding vectors with extreme speed.
+# Use faiss-cpu unless you have a GPU (then use faiss-gpu).
+faiss-cpu==1.13.0
+
+# Sentence-Transformers: Loads the BAAI/bge-small-en-v1.5 embedding model.
+# This converts text into 384-dimensional vectors for semantic search.
+sentence-transformers==2.4.0
+
+# HuggingFace Hub: Required by sentence-transformers to download models.
+huggingface-hub==0.20.3
+
+# Pydantic: Data validation for request/response models.
+# FastAPI uses it internally; we also define our own schemas with it.
+pydantic==2.6.1
+
+# Python-dotenv: Loads environment variables from .env file.
+# Keeps sensitive config (like paths) out of source code.
+python-dotenv==1.0.1
+
+# CORS middleware dependency (included in FastAPI extras)
+# Needed so the React frontend (port 5173) can call the backend (port 8000)
