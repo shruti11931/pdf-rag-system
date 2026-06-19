@@ -121,7 +121,7 @@ pdf-rag-system/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/pdf-rag-system.git
+git clone https://github.com/shruti11931/pdf-rag-system.git
 cd pdf-rag-system
 ```
 
